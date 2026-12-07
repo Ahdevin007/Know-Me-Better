@@ -67,18 +67,6 @@ export default function FlowField() {
       c: Math.random(),
     });
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#0A0B10';
-      ctx.fillRect(0, 0, width, height);
-      particles = Array.from({ length: countForViewport() }, spawn);
-    };
-
     const step = () => {
       ctx.fillStyle = 'rgba(10,11,16,0.055)';
       ctx.fillRect(0, 0, width, height);
@@ -99,6 +87,21 @@ export default function FlowField() {
         if (p.life < 0 || p.x < 0 || p.x > width || p.y < 0 || p.y > height) {
           Object.assign(p, spawn());
         }
+      }
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#0A0B10';
+      ctx.fillRect(0, 0, width, height);
+      particles = Array.from({ length: countForViewport() }, spawn);
+      if (reduce) {
+        for (let i = 0; i < 600; i += 1) step();
       }
     };
 
@@ -126,9 +129,7 @@ export default function FlowField() {
     resize();
     window.addEventListener('resize', resize);
 
-    if (reduce) {
-      for (let i = 0; i < 600; i += 1) step();
-    } else {
+    if (!reduce) {
       start();
       document.addEventListener('visibilitychange', onVisibilityChange);
     }
