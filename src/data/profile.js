@@ -1,6 +1,6 @@
 // Edit your details here — the entire site updates from this object.
 export const PROFILE = {
-  name: 'Your Name',
+  name: 'Nivedha K Velu',
   role: 'Software Engineer',
   status: 'transitioning: software → AI',
   tagline:
